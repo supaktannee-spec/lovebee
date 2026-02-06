@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>พี่ง้อบี๋นะ ????</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ffd6e8,#fff);
+  text-align:center;
+  padding:40px;
+}
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:30px;
+  max-width:420px;
+  margin:auto;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+button{
+  margin:10px;
+  padding:14px 22px;
+  font-size:16px;
+  border:none;
+  border-radius:30px;
+  background:#ff6fa5;
+  color:#fff;
+  cursor:pointer;
+}
+button:hover{opacity:.9}
+.small{font-size:14px;color:#666}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9b9a7b5a5d.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="page"></div>
+
+<script>
+let page = 0;
+const pages = [
+`<h2>บี๋ ??</h2>
+<p>พี่รู้ว่าพี่ทำให้บี๋ไม่สบายใจ</p>
+<p class="small">พี่ขอโทษจริงๆนะ</p>
+<button onclick="next()">บี๋อ่านต่อ ??</button>`,
+
+`<h2>พี่ไม่ได้ตั้งใจเลย</h2>
+<p>ตั้งใจแต่รักบี๋อะ ??</p>
+<button onclick="next()">ง้อต่อ ??</button>`,
+
+`<h2>ถ้าพี่ทำอะไรพลาด</h2>
+<p>พี่ขอรับผิดคนเดียว ไม่โทษบี๋เลย</p>
+<button onclick="next()">ยังไม่พอ ??</button>`,
+
+`<h2>มุกแปะ!</h2>
+<p>รู้ไหม ทำไมพี่ถึงง้อบี๋เก่ง</p>
+<p>เพราะไม่อยากเสีย “คนเก่งของใจ” ??</p>
+<button onclick="next()">เฮ้ย… ??</button>`,
+
+`<h2>พี่สัญญานะ</h2>
+<p>จะตั้งใจฟัง ตั้งใจแคร์</p>
+<p>และง้อบี๋คนเดียวตลอดไป ??</p>
+<button onclick="next()">ใกล้แล้ว ??</button>`,
+
+`<h2>บี๋จะว่าไงดี…</h2>
+<button onclick="happy()">หายงอนแล้ว ??</button>
+<button onclick="again()">หายเเล้วรักพี่ยิมที่สด??</button>`
+];
+
+function render(){
+  document.getElementById("page").innerHTML = pages[page];
+}
+
+function next(){
+  if(page === 0){
+    document.getElementById("bgm").play().catch(()=>{});
+  }
+  page++;
+  render();
+}
+
+function happy(){
+  document.getElementById("page").innerHTML =
+  "<h2>เย้!!! ??</h2><p>พี่รักบี๋ที่สุดเลย ??</p>";
+}
+
+function again(){
+  page = 1;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
